@@ -21,7 +21,9 @@ export default function AuthPage() {
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+    supabase.auth.getUser()
+      .then(({ data }) => setSignedIn(Boolean(data.user)))
+      .catch(() => setSignedIn(false));
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setSignedIn(Boolean(session?.user));
     });
@@ -33,40 +35,64 @@ export default function AuthPage() {
     setBusy(true);
     setError("");
     setMessage("");
-    if (!supabase) {
-      setError("ระบบยังไม่ได้ตั้งค่าการเชื่อมต่อ กรุณาติดต่อผู้ดูแลเว็บไซต์");
-      setBusy(false);
-      return;
-    }
 
-    if (mode === "signup") {
-      const { data, error: authError } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: { data: { full_name: name.trim(), phone: phone.trim() } },
-      });
-      if (authError) setError(authError.message);
-      else if (data.session) setMessage("สมัครสมาชิกสำเร็จ กำลังเข้าสู่ระบบ...");
-      else setMessage("สมัครสมาชิกสำเร็จแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชีก่อนเข้าสู่ระบบ");
-    } else {
-      const { error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      if (authError) setError(authError.message);
-      else {
-        setMessage("เข้าสู่ระบบสำเร็จ กำลังกลับไปยังหน้าหลัก...");
-        window.setTimeout(() => { window.location.href = "/"; }, 700);
+    try {
+      if (!supabase) {
+        setError("ระบบยังไม่ได้ตั้งค่าการเชื่อมต่อ กรุณาติดต่อผู้ดูแลเว็บไซต์");
+        return;
       }
+
+      if (mode === "signup") {
+        const { data, error: authError } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { full_name: name.trim(), phone: phone.trim() },
+            emailRedirectTo: `${window.location.origin}/auth`,
+          },
+        });
+        if (authError) {
+          setError(authError.message);
+        } else if (data.session) {
+          setSignedIn(true);
+          setMessage("สมัครสมาชิกสำเร็จและเข้าสู่ระบบแล้ว");
+        } else {
+          setMessage("ส่งคำขอสมัครสมาชิกแล้ว กรุณาตรวจสอบอีเมลและกดลิงก์ยืนยันเพียงครั้งเดียว จากนั้นกลับมาเข้าสู่ระบบ");
+        }
+      } else {
+        const { error: authError } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (authError) {
+          setError(authError.message);
+        } else {
+          setMessage("เข้าสู่ระบบสำเร็จ กำลังกลับไปยังหน้าหลัก...");
+          window.setTimeout(() => { window.location.href = "/"; }, 700);
+        }
+      }
+    } catch {
+      setError("ไม่สามารถเชื่อมต่อระบบสมาชิกได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   async function handleSignOut() {
     if (!supabase) return;
-    await supabase.auth.signOut();
-    setSignedIn(false);
-    setMessage("ออกจากระบบเรียบร้อยแล้ว");
+    setBusy(true);
+    setError("");
+    try {
+      const { error: authError } = await supabase.auth.signOut();
+      if (authError) throw authError;
+      setSignedIn(false);
+      setMode("signup");
+      setMessage("ออกจากระบบแล้ว สามารถสมัครสมาชิกด้วยบัญชีอื่นได้");
+    } catch {
+      setError("ออกจากระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -89,13 +115,15 @@ export default function AuthPage() {
               <h2>คุณเข้าสู่ระบบแล้ว</h2>
               <p>บัญชีของคุณพร้อมใช้งานบน อยู่ดี</p>
               <Link className="auth-submit" href="/">กลับไปหน้าหลัก</Link>
-              <button className="auth-switch" onClick={handleSignOut}>ออกจากระบบ</button>
+              <button className="auth-switch" onClick={handleSignOut} disabled={busy}>
+                {busy ? "กำลังดำเนินการ..." : "ออกจากระบบ / สมัครสมาชิกด้วยบัญชีอื่น"}
+              </button>
             </div>
           ) : (
             <>
               <div className="auth-tabs">
-                <button className={mode === "login" ? "active" : ""} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>เข้าสู่ระบบ</button>
-                <button className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>สมัครสมาชิก</button>
+                <button type="button" className={mode === "login" ? "active" : ""} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>เข้าสู่ระบบ</button>
+                <button type="button" className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>สมัครสมาชิก</button>
               </div>
               <div className="auth-heading"><h2>{mode === "login" ? "ยินดีต้อนรับกลับ" : "สร้างบัญชี อยู่ดี"}</h2><p>{mode === "login" ? "กรอกข้อมูลเพื่อเข้าสู่บัญชีของคุณ" : "กรอกข้อมูลพื้นฐานเพื่อเริ่มต้นใช้งาน"}</p></div>
               <form onSubmit={handleSubmit} className="auth-form">
