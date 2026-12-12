@@ -38,3 +38,64 @@
 .auth-switch{border:0;background:transparent;color:#777;padding:14px;cursor:pointer;font:inherit;font-size:13px}
 .auth-footer{max-width:1120px;margin:0 auto;padding:20px 28px;border-top:1px solid #eae8df;display:flex;justify-content:space-between;color:#888;font-size:12px}
 @media(max-width:800px){.auth-shell{grid-template-columns:1fr;gap:32px;margin:38px auto 55px;max-width:520px}.auth-intro h1{font-size:46px}.auth-card{padding:25px}.auth-points{margin-top:20px}.auth-footer{margin:0 20px;padding:18px 0}}
+
+
+/* Homepage refresh - December 2026 */
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-owner{font-size:12px;color:#655b3c;font-weight:600;padding:10px 13px;border-radius:30px;background:#fbf7e9}
+.nav-login{border:1px solid #d8cda9;background:#f7c943;color:#2a281e;font-weight:650;transition:transform .2s,background .2s}
+.nav-login:hover{background:#edbd31;transform:translateY(-1px)}
+.hero{padding-top:84px;padding-bottom:96px;gap:78px}
+.hero-copy{padding-left:8px}
+.hero h1{font-size:clamp(48px,5.4vw,70px);line-height:1.2}
+.hero-copy>p{font-size:15px;color:#66665e}
+.hero-visual{height:450px}
+.hero-photo{border-radius:8px 110px 8px 8px;box-shadow:0 22px 50px #3332}
+.floating-card{border-radius:8px;bottom:34px;left:-48px;padding:18px 22px}
+.search-section{padding-top:86px;padding-bottom:92px}
+.section-heading{margin-bottom:36px}
+.section-heading h2,.compare-section h2,.how-section h2{font-size:32px}
+.result-count{display:flex;flex-direction:column;align-items:flex-end;font:700 20px Manrope;color:#9b7817}
+.result-count small{font:400 10px 'IBM Plex Sans Thai',sans-serif;color:#999;margin-top:3px}
+.search-layout{grid-template-columns:270px 1fr;gap:30px}
+.filters{border-radius:10px;padding:25px;box-shadow:0 8px 28px #24242408}
+.filters h3{font-size:17px}
+.search-input{border-radius:7px;padding:12px}
+.filter-title{align-items:center}
+.filter-title span{font-size:11px}
+.amenities{grid-template-columns:1fr;gap:12px}
+.filter-confirm{width:100%;margin-top:22px;padding:13px 15px;border:0;border-radius:7px;background:#f5c842;color:#29271f;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s,transform .2s}
+.filter-confirm:hover{background:#e9b92e;transform:translateY(-1px)}
+.filter-confirm span{font-size:17px}
+.clear-btn{display:block;margin:13px auto 0}
+.results-toolbar{margin-bottom:19px}
+.dorm-grid{gap:20px}
+.dorm-card{border-radius:9px;box-shadow:0 5px 22px #24242408;transition:transform .2s,box-shadow .2s}
+.dorm-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #24242412}
+.dorm-image{height:195px}
+.dorm-image-empty{background:radial-gradient(circle at 75% 20%,#f7e7b0 0,transparent 35%),linear-gradient(135deg,#e9e4d4,#d6d0bd)}
+.image-brand{font-size:22px;letter-spacing:1px;color:#93804c;text-align:center}
+.image-brand small{display:block;font:600 8px Manrope;letter-spacing:2px;margin-top:7px;color:#a89b79}
+.dorm-info{padding:19px}
+.dorm-info h3{font-size:17px;margin:8px 0}
+.verified-mark{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#e8f2e7;color:#4d8051;font-size:10px;margin-right:4px}
+.rating{color:#56805b;font-size:11px}
+.tag-row span{border-radius:4px;padding:5px 8px}
+.card-bottom{padding-top:15px}
+.card-bottom b{font-size:21px;color:#28271f}
+.card-bottom a{background:#f8f1dc;padding:8px 11px;border-radius:5px;font-weight:650}
+.owner-section{padding-top:72px;padding-bottom:72px}
+.owner-cta{display:inline-flex;align-items:center;gap:25px;background:#f5c842;color:#25251e;padding:13px 19px;border-radius:5px;font-size:13px;font-weight:700}
+.owner-cta:hover{background:#e9b92e}
+.how-section{padding-top:88px;padding-bottom:88px}
+.steps>div{background:#fff;padding:20px;border:1px solid #eee;border-top:2px solid var(--yellow);border-radius:0 0 8px 8px}
+footer{padding-top:28px;padding-bottom:28px}
+@media(max-width:760px){
+ .nav-actions{gap:6px}.nav-owner{display:none}.nav-login{font-size:10px;padding:8px 10px}
+ .hero{padding-top:48px;padding-bottom:62px;gap:28px}.hero-copy{padding-left:0}.hero h1{font-size:43px}
+ .hero-visual{height:300px}.search-section{padding-top:56px;padding-bottom:60px}
+ .search-layout{grid-template-columns:1fr}.amenities{grid-template-columns:1fr 1fr}
+ .filters{padding:20px}.dorm-image{height:205px}
+ .section-heading h2{font-size:25px}.result-count{font-size:17px}
+ .owner-section{padding-top:52px;padding-bottom:52px}
+}
