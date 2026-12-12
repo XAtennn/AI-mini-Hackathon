@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./ux-refresh.css";
 
 export const metadata: Metadata = {
   title: "อยู่ดี | ค้นหาหอพักใกล้ มมส.",
