@@ -102,8 +102,10 @@ export default function Home() {
           {view === "list" ? <div className="dorm-grid">
             {filtered.map((d) => {
               const tags = d.dormitory_amenities?.flatMap((x) => x.amenities?.name ? [x.amenities.name] : []) ?? [];
+              const imagePath = d.dormitory_images?.[0]?.storage_path;
+              const imageUrl = imagePath ? supabase.storage.from("dormitory-images").getPublicUrl(imagePath).data.publicUrl : "";
               return <article className="dorm-card" key={d.id}>
-                <div className="dorm-image dorm-image-empty"><span className="image-brand">อยู่ดี <small>MSU DORM FINDER</small></span><button className={compare.includes(d.id) ? "heart selected" : "heart"} onClick={() => toggleCompare(d.id)} aria-label="เลือกเปรียบเทียบ">{compare.includes(d.id) ? "✓" : "⇄"}</button><span className="verified-pill">✓ ยืนยันแล้ว</span></div>
+                <div className="dorm-image dorm-image-empty" style={imageUrl ? { backgroundImage: `linear-gradient(0deg,#0001,#0001),url("${imageUrl}")` } : undefined}><span className="image-brand">อยู่ดี <small>MSU DORM FINDER</small></span><button className={compare.includes(d.id) ? "heart selected" : "heart"} onClick={() => toggleCompare(d.id)} aria-label="เลือกเปรียบเทียบ">{compare.includes(d.id) ? "✓" : "⇄"}</button><span className="verified-pill">✓ ยืนยันแล้ว</span></div>
                 <div className="dorm-info"><div className="dorm-location">⌖ {d.area || "ขามเรียง"}</div><h3>{d.name}</h3><p className="dorm-address">{d.address}</p>
                   <div className="tag-row">{tags.map((t) => <span key={t}>{amenityNames[t] ?? t}</span>)}</div>
                   <div className="card-bottom"><div><b>฿{Number(d.monthly_price).toLocaleString()}</b><small>/ เดือน{d.deposit ? ` · มัดจำ ฿${Number(d.deposit).toLocaleString()}` : ""}</small></div>{d.phone ? <a href={`tel:${d.phone}`}>โทรติดต่อ ↗</a> : <span>ติดต่อผ่านเจ้าของหอ</span>}</div>
