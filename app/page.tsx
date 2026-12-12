@@ -88,7 +88,7 @@ export default function Home() {
     <nav className="navbar">
       <a className="brand" href="#"><span className="brand-mark">Y</span> อยู่ดี<span className="brand-dot">.</span></a>
       <div className="nav-links"><a href="#search">ค้นหาหอพัก</a><a href="#how">วิธีใช้งาน</a><a href="#owner">สำหรับเจ้าของหอ</a></div>
-      <a className="nav-login" href="#owner">ลงประกาศหอพัก ↗</a>
+      <div className="nav-actions"><a className="nav-login" href="#owner">ลงประกาศหอพัก ↗</a><a className="nav-login" href="/auth">เข้าสู่ระบบ / สมัครสมาชิก</a></div>
     </nav>
 
     <section className="hero">
