@@ -124,7 +124,7 @@ export default function Home() {
           <label className="field-label">ชื่อหอพักหรือพื้นที่</label>
           <input className="search-input" placeholder="เช่น ขามเรียง..." value={draftQuery} onChange={(e) => setDraftQuery(e.target.value)}/>
           <div className="filter-divider"/>
-          <div className="filter-title"><b>ช่วงราคา / เดือน</b><span>฿{min.toLocaleString()} – ฿{max.toLocaleString()}</span></div>
+          <div className="filter-title"><b>ช่วงราคา / เดือน</b><span>฿{draftMin.toLocaleString()} – ฿{draftMax.toLocaleString()}</span></div>
           <label className="field-label">ราคาต่ำสุด</label><input type="range" min="0" max="8000" step="100" value={draftMin} onChange={(e) => setDraftMin(Math.min(Number(e.target.value), draftMax))}/>
           <label className="field-label">ราคาสูงสุด</label><input type="range" min="0" max="15000" step="100" value={draftMax} onChange={(e) => setDraftMax(Math.max(Number(e.target.value), draftMin))}/>
           <div className="filter-divider"/>
