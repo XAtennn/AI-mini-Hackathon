@@ -152,7 +152,7 @@ export default function Home() {
       <tr><td>ที่อยู่</td>{selectedDorms.map((d) => <td key={d.id}>{d.address}</td>)}</tr>
     </tbody></table></div></section>}
 
-    <section className="owner-section" id="owner"><div><span className="eyebrow">FOR DORM OWNERS</span><h2>มีหอพักใกล้ มมส. ใช่ไหม?</h2><p>ส่งข้อมูลหอพักให้ทีมงานตรวจสอบ ก่อนเผยแพร่บน อยู่ดี เพื่อให้ผู้เช่าและผู้ปกครองค้นพบที่พักของคุณได้ง่ายขึ้น</p><a className="primary-btn" href="mailto:yoodee.msu@gmail.com?subject=ลงประกาศหอพัก%20อยู่ดี">ติดต่อทีมงานเพื่อลงประกาศ ↗</a></div><div className="owner-art">🏡<span>LET YOUR PLACE<br/>BE FOUND.</span></div></section>
+    <section className="owner-section" id="owner"><div><span className="eyebrow">FOR DORM OWNERS</span><h2>มีหอพักใกล้ มมส. ใช่ไหม?</h2><p>ส่งข้อมูลหอพักให้ทีมงานตรวจสอบ ก่อนเผยแพร่บน อยู่ดี เพื่อให้ผู้เช่าและผู้ปกครองค้นพบที่พักของคุณได้ง่ายขึ้น</p><span className="primary-btn">ระบบรับประกาศกำลังพัฒนา</span></div><div className="owner-art">🏡<span>LET YOUR PLACE<br/>BE FOUND.</span></div></section>
     <section className="how-section" id="how"><span className="eyebrow">HOW IT WORKS</span><h2>หาหอที่ใช่ ใน 3 ขั้นตอน</h2><div className="steps"><div><b>01</b><h3>กำหนดงบประมาณ</h3><p>เลือกช่วงราคาและสิ่งอำนวยความสะดวกที่ต้องการ</p></div><div><b>02</b><h3>เปรียบเทียบทำเล</h3><p>ดูรายละเอียดและเปรียบเทียบตัวเลือกที่ผ่านการยืนยัน</p></div><div><b>03</b><h3>ติดต่อหอพัก</h3><p>ติดต่อเจ้าของหอพักเพื่อตรวจสอบข้อมูลและนัดหมาย</p></div></div></section>
     <footer><a className="brand" href="#">อยู่ดี<span className="brand-dot">.</span></a><span>MSU Dorm Finder · ขามเรียง มหาสารคาม</span><small>เผยแพร่เฉพาะรายการที่ผ่านการอนุมัติและยืนยันแล้ว</small></footer>
   </main>;
